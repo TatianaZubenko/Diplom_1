@@ -15,8 +15,6 @@ import java.util.List;
 public class BurgerTests {
 
     Burger burger;
-    Bun bun;
-    Ingredient ingredient;
 
     @Mock
     Database database;

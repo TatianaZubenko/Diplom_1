@@ -20,7 +20,7 @@ public class BurgerTests {
     Database database;
 
     @Before
-    public void startUp () {
+    public void startUp() {
         burger = new Burger();
         database = new Database();
     }
@@ -33,15 +33,34 @@ public class BurgerTests {
     }
 
     @Test
-    public void shouldAddIngredient () {
+    public void shouldAddIngredient() {
         List<Ingredient> ingredients = database.availableIngredients();
         burger.addIngredient(ingredients.get(3));
         Assert.assertEquals(ingredients.get(3), burger.ingredients.get(0));
     }
 
-//    @Test
-//    public void shouldRemoveIngredient () {
-//
-//    }
+    @Test
+    public void shouldRemoveIngredient() {
+        List<Ingredient> ingredients = database.availableIngredients();
+        burger.addIngredient(ingredients.get(3));
+        burger.removeIngredient(0);
+        Assert.assertTrue(burger.ingredients.isEmpty());
+    }
+
+    @Test
+    public void shouldMoveIngredient() {
+        List<Ingredient> ingredients = database.availableIngredients();
+        burger.addIngredient(ingredients.get(3));
+        burger.addIngredient(ingredients.get(5));
+        burger.moveIngredient(0,1);
+        Assert.assertEquals(ingredients.get(5), burger.ingredients.get(0));
+    }
+
+    @Test
+    public void shouldGetPrice() {
+        List<Bun> buns = database.availableBuns();
+        List<Ingredient> ingredients = database.availableIngredients();
+
+    }
 
 }

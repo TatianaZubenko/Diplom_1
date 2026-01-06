@@ -56,11 +56,11 @@ public class BurgerTests {
         Assert.assertEquals(ingredients.get(5), burger.ingredients.get(0));
     }
 
-    @Test
-    public void shouldGetPrice() {
-        List<Bun> buns = database.availableBuns();
-        List<Ingredient> ingredients = database.availableIngredients();
-
-    }
+//    @Test
+//    public void shouldGetPrice() {
+//        List<Bun> buns = database.availableBuns();
+//        List<Ingredient> ingredients = database.availableIngredients();
+//
+//    }
 
 }

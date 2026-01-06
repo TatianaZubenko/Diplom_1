@@ -56,11 +56,36 @@ public class BurgerTests {
         Assert.assertEquals(ingredients.get(5), burger.ingredients.get(0));
     }
 
-//    @Test
-//    public void shouldGetPrice() {
-//        List<Bun> buns = database.availableBuns();
-//        List<Ingredient> ingredients = database.availableIngredients();
-//
-//    }
+    @Test
+    public void shouldGetPrice() {
+        float price = 600;
+        List<Bun> buns = database.availableBuns();
+        List<Ingredient> ingredients = database.availableIngredients();
+        burger.setBuns(buns.get(0));
+        burger.addIngredient(ingredients.get(1));
+        burger.addIngredient(ingredients.get(4));
+        Assert.assertEquals(price, burger.getPrice(), 0);
+    }
+
+    @Test
+    public void shouldGetReceipt() {
+        float price = 600;
+        List<Bun> buns = database.availableBuns();
+        List<Ingredient> ingredients = database.availableIngredients();
+        burger.setBuns(buns.get(0));
+        burger.addIngredient(ingredients.get(1));
+        burger.addIngredient(ingredients.get(4));
+        StringBuilder receipt = new StringBuilder(String.format("(==== %s ====)%n", buns.get(0).getName()));
+
+        for (Ingredient ingredient : burger.ingredients) {
+            receipt.append(String.format("= %s %s =%n", ingredient.getType().toString().toLowerCase(),
+                    ingredient.getName()));
+        }
+
+        receipt.append(String.format("(==== %s ====)%n", buns.get(0).getName()));
+        receipt.append(String.format("%nPrice: %f%n", price));
+
+        Assert.assertEquals(receipt.toString(), burger.getReceipt());
+    }
 
 }
